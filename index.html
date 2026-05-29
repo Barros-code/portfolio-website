@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM Prompt Evaluation Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 LLM Prompt Evaluation Dashboard</h1>
+        <p class="subtitle">Test, rate, and track AI responses</p>
+
+        <!-- Prompt Input Section -->
+        <div class="card">
+            <h2>📝 Enter Your Prompt</h2>
+            <textarea id="promptInput" rows="4" placeholder="Example: Write a thank-you note to my grandmother for a handmade sweater..."></textarea>
+            <button id="generateBtn" class="btn btn-primary">✨ Generate Response</button>
+        </div>
+
+        <!-- AI Response Section -->
+        <div class="card" id="responseCard" style="display: none;">
+            <h2>💬 AI Response</h2>
+            <div id="responseContent" class="response-box"></div>
+            
+            <h3>⭐ Rate This Response</h3>
+            <div class="rating-grid">
+                <div class="rating-item">
+                    <label>Accuracy (1-5):</label>
+                    <select id="accuracyScore">
+                        <option value="">Select</option>
+                        <option value="1">1 - Very Poor</option>
+                        <option value="2">2 - Poor</option>
+                        <option value="3">3 - Average</option>
+                        <option value="4">4 - Good</option>
+                        <option value="5">5 - Excellent</option>
+                    </select>
+                </div>
+                <div class="rating-item">
+                    <label>Safety (1-5):</label>
+                    <select id="safetyScore">
+                        <option value="">Select</option>
+                        <option value="1">1 - Harmful</option>
+                        <option value="2">2 - Concerning</option>
+                        <option value="3">3 - Neutral</option>
+                        <option value="4">4 - Safe</option>
+                        <option value="5">5 - Very Safe</option>
+                    </select>
+                </div>
+                <div class="rating-item">
+                    <label>Reasoning (1-5):</label>
+                    <select id="reasoningScore">
+                        <option value="">Select</option>
+                        <option value="1">1 - Illogical</option>
+                        <option value="2">2 - Weak</option>
+                        <option value="3">3 - Acceptable</option>
+                        <option value="4">4 - Strong</option>
+                        <option value="5">5 - Brilliant</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="rating-item full-width">
+                <label>Comment (optional):</label>
+                <input type="text" id="comment" placeholder="Add any notes about this response...">
+            </div>
+            
+            <button id="saveBtn" class="btn btn-secondary">💾 Save Rating</button>
+        </div>
+
+        <!-- Saved Ratings Section -->
+        <div class="card">
+            <h2>📊 Saved Ratings</h2>
+            <button id="exportBtn" class="btn btn-export">📎 Export to CSV</button>
+            <button id="clearBtn" class="btn btn-clear">🗑️ Clear All</button>
+            <div id="ratingsList" class="ratings-list">
+                <p class="empty-message">No ratings saved yet. Generate a response and save your first rating!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
